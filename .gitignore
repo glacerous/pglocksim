@@ -1,0 +1,6 @@
+pglocksim
+pglocksim.exe
+bin/
+.tmp-pgtest/
+coverage.out
+.env
