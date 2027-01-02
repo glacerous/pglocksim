@@ -75,6 +75,12 @@ See [`.github/workflows/demo.yml`](.github/workflows/demo.yml) for the live CI d
 
 The action downloads the matching release archive, verifies SHA256 against `checksums.txt`, and falls back to `go install` only if the asset isn't found. If `--dsn` / `DATABASE_URL` is omitted, `pglocksim` starts an ephemeral loopback PostgreSQL cluster using `initdb` / `pg_ctl` (from `--pg-bin` or `PATH`) and cleans it up on exit.
 
+### npm / npx (Node / TypeScript, no Go required)
+
+```bash
+npx pglocksim check --schema db/schema.sql db/migrations/
+```
+
 ### Homebrew (macOS / Linux)
 
 ```bash
