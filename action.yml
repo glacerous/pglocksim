@@ -1,10 +1,13 @@
 name: pglocksim
 description: Simulate PostgreSQL migration locks, table rewrites, and lock-queue cascades in CI
+branding:
+  icon: lock
+  color: orange
 inputs:
   version:
-    description: Release tag to download (defaults to v0.1.0; falls back to go install for non-tag refs)
+    description: Release tag to download (defaults to v0.1.1; falls back to go install for non-tag refs)
     required: false
-    default: v0.1.0
+    default: v0.1.1
   migrations:
     description: Space-separated migration SQL files or directories to check
     required: true

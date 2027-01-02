@@ -1,0 +1,62 @@
+name: demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "examples/**"
+      - ".github/workflows/demo.yml"
+
+jobs:
+  lock-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+      - name: Install PostgreSQL binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql
+          echo "/usr/lib/postgresql/$(ls /usr/lib/postgresql | sort -V | tail -n1)/bin" >> "$GITHUB_PATH"
+      - name: Build pglocksim
+        run: go build -o ./pglocksim .
+      - name: Trace rewrite, cascade, and FK lock (001) + write SARIF (expect exit 1)
+        run: |
+          set +e
+          ./pglocksim run --fail \
+            --schema examples/lock-demo/schema.sql \
+            --seed examples/lock-demo/seed.sql \
+            examples/lock-demo/001_lock_demo.sql
+          rc=$?
+          set -e
+          echo "001_lock_demo exited with code $rc"
+          if [ "$rc" -ne 1 ]; then
+            echo "::error::expected exit code 1 from 001_lock_demo.sql, got $rc"
+            exit 1
+          fi
+          set +e
+          ./pglocksim check --no-step-summary \
+            --schema examples/lock-demo/schema.sql \
+            --seed examples/lock-demo/seed.sql \
+            --format sarif --report-out pglocksim.sarif \
+            examples/lock-demo/001_lock_demo.sql
+          rc2=$?
+          set -e
+          if [ "$rc2" -ne 1 ]; then
+            echo "::error::expected exit code 1 from sarif check, got $rc2"
+            exit 1
+          fi
+      - name: Verify clean 55P03 abort with lock_timeout (002)
+        run: |
+          ./pglocksim run --fail \
+            --schema examples/lock-demo/schema.sql \
+            --seed examples/lock-demo/seed.sql \
+            examples/lock-demo/002_lock_timeout_demo.sql
+      - name: Upload SARIF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pglocksim-demo-sarif
+          path: pglocksim.sarif
