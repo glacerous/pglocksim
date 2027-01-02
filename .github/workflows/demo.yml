@@ -51,10 +51,12 @@ jobs:
           fi
       - name: Verify clean 55P03 abort with lock_timeout (002)
         run: |
-          ./pglocksim run --fail \
+          out="$(./pglocksim run \
             --schema examples/lock-demo/schema.sql \
             --seed examples/lock-demo/seed.sql \
-            examples/lock-demo/002_lock_timeout_demo.sql
+            examples/lock-demo/002_lock_timeout_demo.sql)"
+          echo "$out"
+          echo "$out" | grep -q "aborted 55P03"
       - name: Upload SARIF artifact
         uses: actions/upload-artifact@v4
         with:
