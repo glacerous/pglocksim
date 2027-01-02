@@ -1,0 +1,33 @@
+{
+  "name": "pglocksim",
+  "version": "0.1.1",
+  "description": "Live PostgreSQL migration lock-queue and table-rewrite simulator for CI.",
+  "license": "MIT",
+  "bin": {
+    "pglocksim": "bin/pglocksim.js"
+  },
+  "files": [
+    "bin/pglocksim.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glacerous/pglocksim.git"
+  },
+  "homepage": "https://www.azzaky.tech/writing/pglocksim/",
+  "bugs": {
+    "url": "https://github.com/glacerous/pglocksim/issues"
+  },
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "migrations",
+    "locks",
+    "schema-migration",
+    "ci"
+  ]
+}

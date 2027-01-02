@@ -75,6 +75,19 @@ See [`.github/workflows/demo.yml`](.github/workflows/demo.yml) for the live CI d
 
 The action downloads the matching release archive, verifies SHA256 against `checksums.txt`, and falls back to `go install` only if the asset isn't found. If `--dsn` / `DATABASE_URL` is omitted, `pglocksim` starts an ephemeral loopback PostgreSQL cluster using `initdb` / `pg_ctl` (from `--pg-bin` or `PATH`) and cleans it up on exit.
 
+### Homebrew (macOS / Linux)
+
+```bash
+brew install glacerous/tap/pglocksim
+```
+
+### Docker / GHCR (GitLab CI, CircleCI, Buildkite)
+
+```bash
+docker run --rm -v "$PWD:/work" -w /work \
+  ghcr.io/glacerous/pglocksim:v0.1.1 check --schema db/schema.sql db/migrations/
+```
+
 ### Prebuilt binary (Linux / macOS, no Go required)
 
 ```bash
